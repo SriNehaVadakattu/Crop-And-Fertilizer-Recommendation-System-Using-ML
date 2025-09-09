@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crop and Fertilizer Recommendation System</title>
+  <style>
+    body {
+      background-image: url('/static/images/crop.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: white;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: -1;
+    }
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+    }
+    p {
+      max-width: 600px;
+      font-size: 1.3rem;
+      line-height: 1.6;
+      margin-bottom: 40px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+    }
+    .button-group button {
+      display: block;
+      margin: 10px auto; /* Adds vertical spacing and centers */
+      background-color: #2e7d32;
+      border: none;
+      color: white;
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+    .button-group button:hover {
+      background-color: #276429;
+    }
+  </style>
+</head>
+<body>
+  <h1>Crop and Fertilizer Recommendation System</h1>
+  <p>
+    This system helps farmers by recommending the best crops and fertilizers based on soil conditions, weather data, and other environmental factors. Start now to improve your farming efficiency and yield!
+  </p>
+
+  <div class="button-group">
+    <button onclick="location.href='index.html'">Click Here to Start</button>
+    <button onclick="location.href='aboutus.html'">About us</button>
+    <button onclick="location.href='contactus.html'">Contact Us</button>
+    <button onclick="location.href='feedback.html'">Feedback</button>
+  </div>
+</body>
+</html>

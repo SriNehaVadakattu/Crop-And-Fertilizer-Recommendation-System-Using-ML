@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Crop Predictor</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>🌿 Crop & Fertilizer Predictor</h1>
+
+    <label>Soil Color:</label>
+    <select id="soil" required>
+      <option value="">Select</option>
+      <option value="black">Black</option>
+      <option value="red">Red</option>
+      <option value="brown">Brown</option>
+    </select>
+
+    <label>Nitrogen:</label>
+    <input type="number" id="n" required>
+
+    <label>Phosphorus:</label>
+    <input type="number" id="p" required>
+
+    <label>Potassium:</label>
+    <input type="number" id="k" required>
+
+    <label>pH:</label>
+    <input type="number" id="ph" step="0.1" required>
+
+    <label>Rainfall (mm):</label>
+    <input type="number" id="rain" required>
+
+    <label>Temperature (°C):</label>
+    <input type="number" id="temp" step="0.1" required>
+
+    <button onclick="getPrediction()">Predict</button>
+  </div>
+
+  <script>
+    function hasSpecialCharacters(value) {
+      // Allow only numbers, decimal point, and optional minus sign for temperature
+      const pattern = /^[0-9.\-]+$/;
+      return !pattern.test(value);
+    }
+
+    function validateFields() {
+      const soil = document.getElementById("soil").value;
+      const n = document.getElementById("n").value;
+      const p = document.getElementById("p").value;
+      const k = document.getElementById("k").value;
+      const ph = document.getElementById("ph").value;
+      const rain = document.getElementById("rain").value;
+      const temp = document.getElementById("temp").value;
+
+      if (!soil) {
+        alert("Please select a soil color.");
+        return false;
+      }
+
+      if (n === "" || n < 0 || hasSpecialCharacters(n)) {
+        alert("Please enter a valid Nitrogen value without special characters.");
+        return false;
+      }
+
+      if (p === "" || p < 0 || hasSpecialCharacters(p)) {
+        alert("Please enter a valid Phosphorus value without special characters.");
+        return false;
+      }
+
+      if (k === "" || k < 0 || hasSpecialCharacters(k)) {
+        alert("Please enter a valid Potassium value without special characters.");
+        return false;
+      }
+
+      if (ph === "" || ph < 0 || ph > 14 || hasSpecialCharacters(ph)) {
+        alert("Please enter a valid pH value (0-14) without special characters.");
+        return false;
+      }
+
+      if (rain === "" || rain < 0 || hasSpecialCharacters(rain)) {
+        alert("Please enter a valid rainfall value without special characters.");
+        return false;
+      }
+
+      if (temp === "" || hasSpecialCharacters(temp)) {
+        alert("Please enter a valid temperature value without special characters.");
+        return false;
+      }
+
+      return true;
+    }
+
+    async function getPrediction() {
+      if (!validateFields()) return;
+
+      const data = {
+        Soil_color: document.getElementById("soil").value,
+        Nitrogen: parseInt(document.getElementById("n").value),
+        Phosphorus: parseInt(document.getElementById("p").value),
+        Potassium: parseInt(document.getElementById("k").value),
+        pH: parseFloat(document.getElementById("ph").value),
+        Rainfall: parseFloat(document.getElementById("rain").value),
+        Temperature: parseFloat(document.getElementById("temp").value)
+      };
+
+      const res = await fetch("http://127.0.0.1:5000/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+
+      const result = await res.json();
+      localStorage.setItem("predictionResult", JSON.stringify(result));
+      window.location.href = "/result.html";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+/* General reset and base styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #83df97;
+  margin: 0;
+  padding: 0 20px;
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Container for content */
+.container {
+  max-width: 700px;
+  width: 100%;
+  background: white;
+  padding: 30px 40px;
+  margin: 40px 0;
+  border-radius: 8px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Headings */
+h1 {
+  color: #2e7d32;
+  margin-bottom: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Form styles for index.html */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
+}
+
+input[type="number"],
+select {
+  padding: 10px 12px;
+  border: 1.5px solid #bbb;
+  border-radius: 5px;
+  font-size: 16px;
+  transition: border-color 0.3s ease;
+  width: 100%;
+}
+
+input[type="number"]:focus,
+select:focus {
+  border-color: #2e7d32;
+  outline: none;
+}
+
+/* Button style */
+button {
+  background-color: #2e7d32;
+  color: white;
+  border: none;
+  padding: 15px;
+  font-size: 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #276429;
+}
+
+/* Result page styles */
+.result {
+  text-align: center;
+}
+
+.result h2 {
+  color: #2e7d32;
+  margin-bottom: 15px;
+}
+
+.result p {
+  font-size: 20px;
+  margin: 10px 0;
+}
+
+.result a {
+  color: #1a73e8;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.result a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .container {
+    padding: 20px 15px;
+    margin: 20px 0;
+  }
+  
+  button {
+    font-size: 16px;
+    padding: 12px;
+  }
+}

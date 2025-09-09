@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Prediction Result</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>🌾 Prediction Result</h1>
+
+    <div id="output" style="margin-top: 20px;"></div>
+
+    <!-- 📷 Image Section -->
+    <div style="margin-top: 30px;">
+      <img src="/static/images/result.png" alt="Prediction Image" width="400" />
+
+
+    </div>
+
+    <button onclick="goBack()" style="margin-top: 20px;">Back to Home</button>
+  </div>
+
+  <script>
+    function goBack() {
+      window.location.href = "/";
+    }
+
+    const result = JSON.parse(localStorage.getItem("predictionResult"));
+    if (result) {
+      document.getElementById("output").innerHTML = `
+        <p><b>Recommended Crop:</b> ${result.crop}</p>
+        <p><b>Fertilizer:</b> ${result.fertilizer}</p>
+        <p><b>More Info:</b> <a href="${result.link}" target="_blank">${result.link}</a></p>
+      `;
+    }
+  </script>
+</body>
+</html>
